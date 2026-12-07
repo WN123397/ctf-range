@@ -1,0 +1,42 @@
+name: ctf-range
+
+services:
+  a1-upload-easy:
+    build: ./challenges/a1-upload-easy
+    image: ctf-range/a1-upload-easy:latest
+    container_name: ctf-a1-upload-easy
+    environment:
+      FLAG: ${FLAG_A1:-flag{local_dev_only}}
+    ports:
+      - "8101:80"
+    restart: unless-stopped
+
+  c1-web:
+    build: ./challenges/c1-waf-inline
+    image: ctf-range/c1-waf-inline:latest
+    container_name: ctf-c1-web
+    environment:
+      DB_HOST: c1-db
+      DB_PASS: ctflab
+    ports:
+      - "8102:80"
+    depends_on:
+      c1-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  c1-db:
+    image: mysql:5.7
+    container_name: ctf-c1-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ctflab
+      MYSQL_DATABASE: ctf_lab
+      FLAG: ${FLAG_C1:-flag{local_dev_only}}
+    volumes:
+      - ./challenges/c1-waf-inline/db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pctflab"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped

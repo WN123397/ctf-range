@@ -1,0 +1,18 @@
+name: "商品搜索"
+author: "local-range"
+category: web
+description: |
+  搜索框带 WAF，会拦截空白字符、union select 连写、or/and 和注释符。
+  目标：从数据库另一张表里取出 flag。
+
+  hint: WAF 判断的是字符串里有没有空格，而 MySQL 允许用注释当分隔符。
+value: 250
+type: standard
+flags:
+  - flag{local_dev_only}
+tags:
+  - sqli
+  - waf
+  - inline-comment
+state: visible
+version: "0.1"

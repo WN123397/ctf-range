@@ -1,0 +1,17 @@
+name: "头像上传（入门）"
+author: "local-range"
+category: web
+description: |
+  站点只允许上传图片，并且会拒绝脚本后缀。但它对「文件名」和「后缀」的处理并不一致，
+  而且站点目录里的配置文件是允许生效的。目标：读出 /flag。
+
+  hint: 服务端拒绝的是后缀，不是文件名；上传目录里的配置文件能改变解析方式。
+value: 250
+type: standard
+flags:
+  - flag{local_dev_only}
+tags:
+  - upload
+  - htaccess
+state: visible
+version: "0.1"

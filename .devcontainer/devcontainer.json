@@ -1,0 +1,17 @@
+{
+  "name": "CTF Range",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    }
+  },
+  "forwardPorts": [8101, 8102],
+  "portsAttributes": {
+    "8101": { "label": "A1 头像上传", "onAutoForward": "notify" },
+    "8102": { "label": "C1 商品搜索", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "chmod +x scripts/new-flag.sh challenges/*/entrypoint.sh challenges/*/db/init.sh 2>/dev/null || true",
+  "remoteUser": "vscode"
+}
