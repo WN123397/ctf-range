@@ -66,9 +66,63 @@
 
 只想同步一道题：`python3 scripts/sync-ctfd.py --only c1-waf-inline`（调度台部署后自动这么调）。
 
+它一共同步四样东西：
+
+| 材料 | 来源 | 说明 |
+|---|---|---|
+| 题目 | `manifest.tsv` + `challenge.yml` | 名字、分类、题面、分值、state |
+| flag | `.env` | 每次启动随机生成的那份 |
+| 提示 | `hints.json` | 三级分级解锁，见下 |
+| 附件 | `challenges/<id>/files/` | 目录里有啥传啥，见下 |
+
+外加首页那页说明（Pages 里 `route=index` 的那页）。
+
 **幂等**：按题目名匹配，重跑只更新、不会重复创建。所以重跑过 `./scripts/new-flag.sh` 之后，再跑一次 `sync-ctfd.py` 就能把平台里的 flag 一起改成新值。
 
+`--dry-run` 只打印要发的请求（不连 CTFd），改完脚本想先看一眼很合适。`--no-pages` 跳过首页那页。
+
 CTFd 的数据存在 docker 卷 `ctfd-data`（SQLite）里，`docker compose down` 不会丢；只有 `down -v` 才会清空整个平台。
+
+## 提示（Hint）：三级，越往后越贵
+
+写在仓库根的 `hints.json`，一题一个数组，三条一组：
+
+```json
+"b2-pop-chain": [
+  { "content": "反序列化内容被过滤了关键字，但序列化格式本身还有别的写法。", "cost": 0 },
+  { "content": "一个对象被当成字符串使用时，会调用什么魔法方法？",            "cost": 20 },
+  { "content": "S 类型支持十六进制转义，能绕开对关键字的匹配。",              "cost": 50 }
+]
+```
+
+- 第 1 条免费，只给方向（「这里存在 X 漏洞」），不给 payload——这是刻意设计的，直接看答案就没意思了
+- 第 2、3 条要花积分，而且**第 i 条必须先解锁第 i-1 条**（同步时用上一条的 hint id 当前置）
+- 顺序就是数组顺序，重跑脚本按「下标对齐」更新：第 0 条更新已有的第 0 条，多的新建
+
+改完 `hints.json` 重跑 `python3 scripts/sync-ctfd.py` 即可，不用动 CTFd 后台。
+
+## 附件：放在 `challenges/<id>/files/`
+
+目录里有文件，同步时就会作为题目附件上传，CTFd 会自动列在题面下面的文件列表里，点就能下。
+
+只放「省打字」的东西，不放答案：
+
+| 题目 | 附件 | 给了什么 |
+|---|---|---|
+| `a4-race` | `race_upload.py` | 并发上传/访问脚本骨架，payload 留空 |
+| `b4-phar` | `gen_phar.php` | 生成 phar 包的模板，类名/属性留 TODO |
+| `c4-blind` | `blind_skeleton.py` | 二分盲注骨架，库名表名要自己枚举 |
+| `e3-blind-xxe` | `evil.dtd.tpl` | 外部 DTD 模板 + 三个坑的说明 |
+
+上传是幂等判断的（比对 CTFd 上已有的附件名，CTFd 落盘时会加 32 位前缀，脚本会剥掉再比），重跑不会堆一串重复附件。要换附件内容：删掉 CTFd 后台那条文件，再重跑同步。
+
+## 首页说明页
+
+同步时会把一页 HTML 写到 CTFd 的 Pages（`route=index`），内容在 `scripts/sync-ctfd.py` 的 `RULES_HTML` 里：怎么做题、flag 格式、60 分钟回收、hint 三级规则、常见问题。
+
+CTFd 默认就有个空的 index 页，脚本是**更新**它而不是新建，所以首页不会是空白。
+
+改文案改 `RULES_HTML` 再重跑，或者直接在 Admin → Pages 里编辑。
 
 ## flag 是怎么产生的
 
@@ -96,12 +150,14 @@ challenges/<id>/
 ├── ensure_schema.php       # 仅 db 题：幂等建表 + flag 写入
 ├── apache-*.conf           # 仅需要的题：AllowOverride / .php5 解析
 ├── challenge.yml           # CTFd / ctfcli 元数据
+├── files/                  # 可选：题目附件，同步时上传到 CTFd
 └── src/                    # 题目源码，整个目录拷进 /var/www/html
 ```
 
 仓库根的其他部分：
 
 ```
+hints.json            # 提示文案（三级 + 价格），一题一个数组
 scheduler/server.py   # 调度台（标准库 HTTP 服务，8300）
 scheduler/run.sh      # 启动它的包装脚本
 scripts/new-flag.sh   # 批量生成 flag 写进 .env
