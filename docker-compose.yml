@@ -18,6 +18,7 @@ services:
     environment:
       DB_HOST: c1-db
       DB_PASS: ctflab
+      FLAG: ${FLAG_C1:-flag{local_dev_only}}
     ports:
       - "8102:80"
     depends_on:
@@ -31,9 +32,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ctflab
       MYSQL_DATABASE: ctf_lab
-      FLAG: ${FLAG_C1:-flag{local_dev_only}}
-    volumes:
-      - ./challenges/c1-waf-inline/db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pctflab"]
       interval: 3s
