@@ -30,11 +30,15 @@ case "$id" in
         echo "  ./start.sh <题目id>        只启动这一题（含依赖的数据库）"
         echo "  ./start.sh stop <题目id>   停止这一题"
         echo "  ./start.sh all             全部启动（吃内存，谨慎）"
+        echo "  ./start.sh sched           启动网页调度台（端口 8300）"
         echo
         show_list
         ;;
     list)
         show_list
+        ;;
+    sched)
+        exec sh scheduler/run.sh
         ;;
     all)
         docker compose --profile "*" up -d --build

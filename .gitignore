@@ -3,3 +3,9 @@
 .ctfd-token
 *.log
 .DS_Store
+
+# 调度台运行时状态
+var/
+# Python 缓存
+__pycache__/
+*.pyc

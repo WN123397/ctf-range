@@ -4,7 +4,9 @@
 
 ## 快速开始
 
-在 Codespaces 里：
+打开 **8300 端口的调度台**，点「启动」就行——这是最省事的方式（Codespaces 启动时自动拉起，详见下一节）。
+
+想在终端里操作：
 
 ```bash
 ./start.sh list            # 看全部题目与端口
@@ -15,6 +17,36 @@
 第一次启动会拉 `php:7.4-apache`（约 400MB），之后都是秒起。带数据库的题会自动拉起 `mysql:5.7`。
 
 启动后到「端口」面板把对应端口设为 **Public**，就能用外部地址打开。
+
+## 调度台（8300）：像真实比赛那样「点一下起一台」
+
+`./start.sh` 是手动挡。调度台把「生成 flag → 起容器 → 同步进 CTFd → 展示访问地址 → 到点回收」串成一次点击，纯标准库实现，零依赖。
+
+```bash
+./start.sh sched          # 或者 sh scheduler/run.sh
+```
+
+打开 `https://<codespace>-8300.app.github.dev` 会看到题目列表：每行有状态、端口、剩余时间和「启动 / 打开靶机 / 停止」按钮。
+
+它做了什么：
+
+| 步骤 | 说明 |
+|---|---|
+| 生成 flag | 每道题每次启动都是新的 `flag{24位hex}`，写进 `.env` |
+| 起容器 | `docker compose --profile <id> up -d --build --force-recreate` |
+| 同步 CTFd | 调 `sync-ctfd.py --only <id>`，把新 flag 推到平台（CTFd 没起就跳过，不影响靶机） |
+| 回收 | 后台线程每分钟检查，超过 `RANGE_TTL_MINUTES`（默认 60）分钟自动 `stop` |
+
+接口（给脚本或外部面板用）：
+
+- `GET /` —— 网页调度台
+- `GET /api/status` —— JSON 状态，含每题 status / port / url
+- `GET /deploy/<id>` —— 部署这一题
+- `GET /stop/<id>` —— 停这一题
+
+状态存在 `var/deploy-state.json`（已 gitignore）。改端口/存活时间：`SCHED_PORT=8301 RANGE_TTL_MINUTES=120 ./start.sh sched`。
+
+> 容器重启后调度台状态会保留，但 Docker 里的容器可能已经没了。看到「运行中」却打不开，点一次「停止」再「启动」即可。
 
 ## 接 CTFd（题库 / 提交 flag / 积分榜）
 
@@ -30,7 +62,9 @@
 2. 终端里：`echo '<粘贴的 token>' > .ctfd-token`
 3. `python3 scripts/sync-ctfd.py`
 
-脚本读 `manifest.tsv` + 每题 `challenge.yml` + `.env`，把 31 道题的名字、分类、题面、分值、flag 全部写进 CTFd，并在题面末尾自动附上「本题环境」的启动命令和端口。
+脚本读 `manifest.tsv` + 每题 `challenge.yml` + `.env`，把 31 道题的名字、分类、题面、分值、flag 全部写进 CTFd，并在每道题面末尾自动附上 **「▶ 点此启动靶机」按钮**（指向调度台的 `/deploy/<id>`）。
+
+只想同步一道题：`python3 scripts/sync-ctfd.py --only c1-waf-inline`（调度台部署后自动这么调）。
 
 **幂等**：按题目名匹配，重跑只更新、不会重复创建。所以重跑过 `./scripts/new-flag.sh` 之后，再跑一次 `sync-ctfd.py` 就能把平台里的 flag 一起改成新值。
 
@@ -63,6 +97,17 @@ challenges/<id>/
 ├── apache-*.conf           # 仅需要的题：AllowOverride / .php5 解析
 ├── challenge.yml           # CTFd / ctfcli 元数据
 └── src/                    # 题目源码，整个目录拷进 /var/www/html
+```
+
+仓库根的其他部分：
+
+```
+scheduler/server.py   # 调度台（标准库 HTTP 服务，8300）
+scheduler/run.sh      # 启动它的包装脚本
+scripts/new-flag.sh   # 批量生成 flag 写进 .env
+scripts/sync-ctfd.py  # 幂等同步题目/题面/flag 到 CTFd
+scripts/start-ctfd.sh # 起 CTFd（8200）
+var/                  # 调度台运行时状态（gitignore）
 ```
 
 ## 题目一览

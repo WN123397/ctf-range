@@ -11,6 +11,7 @@
 flag 一起更新（按题目名匹配，已存在的题会更新而不是重复创建）。
 """
 
+import argparse
 import json
 import os
 import sys
@@ -127,6 +128,11 @@ def sync_flag(url, token, cid, content):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="把题目同步进本地 CTFd")
+    parser.add_argument("--only", action="append", default=[], metavar="ID",
+                        help="只同步指定题目 id，可重复；不给则同步全部")
+    args = parser.parse_args()
+
     url = os.environ.get("CTFD_URL", "http://localhost:8200").rstrip("/")
     token = os.environ.get("CTFD_TOKEN", "").strip()
     if not token:
@@ -138,6 +144,12 @@ def main():
 
     envs = load_env()
     rows = load_manifest()
+    if args.only:
+        wanted = set(args.only)
+        rows = [r for r in rows if r[0] in wanted]
+        missing = wanted - {r[0] for r in rows}
+        if missing:
+            sys.exit("manifest 里没有这些题目：%s" % ", ".join(sorted(missing)))
     index = challenge_index(url, token)
 
     created = updated = skipped = 0
@@ -146,13 +158,18 @@ def main():
         name = meta["name"] or title or cid_name
         flag = envs.get(env_name, "")
 
+        cs = os.environ.get("CODESPACE_NAME", "")
+        sched = os.environ.get("SCHED_URL") or (
+            "https://%s-8300.app.github.dev" % cs if cs else "http://localhost:8300")
+
         desc = meta["description"] or name
         desc += (
             "\n\n---\n\n"
-            "**本题环境**（本地容器，一题一实例）\n\n"
-            "```bash\n./start.sh %s\n```\n\n"
-            "启动后访问 `http://localhost:%s`。做完用 `./start.sh stop %s` 关掉。\n"
-            % (cid_name, port, cid_name)
+            "**本题环境**（一题一实例，flag 每次启动随机生成）\n\n"
+            "▶ [点此启动靶机](%s/deploy/%s)\n\n"
+            "启动后回到[调度台](%s/)点「打开靶机」，或直接在浏览器访问 `https://<你的codespace>-%s.app.github.dev`。\n"
+            "也可以命令行操作：`./start.sh %s`。\n"
+            % (sched, cid_name, sched, port, cid_name)
         )
 
         payload = {
