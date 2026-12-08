@@ -1,0 +1,19 @@
+name: "文档预览（编码绕过）"
+category: 文件包含
+description: |
+  预览页支持多语言编码，编码由 cookie 决定。安全检查看的是原始字节，读文件用的是转码后的结果。
+value: 400
+type: standard
+flags:
+  - type: static
+    content: "FLAG_D1_ICONV 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      过滤在 iconv 之前。如果某个编码能把敏感词编码成另一串字节，检查就失效了。
+    cost: 0
+tags:
+  - 困难
+  - 文件包含
+extra:
+  difficulty: 困难
+  port: 8114

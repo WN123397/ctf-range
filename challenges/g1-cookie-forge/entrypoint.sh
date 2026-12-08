@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+FLAG="${FLAG:-flag{local_dev_only}}"
+
+printf '%s' "$FLAG" > /flag
+chown root:www-data /flag
+chmod 440 /flag
+
+exec apache2-foreground

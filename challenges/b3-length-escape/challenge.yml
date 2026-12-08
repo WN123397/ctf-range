@@ -1,0 +1,19 @@
+name: "用户资料（长度逃逸）"
+category: 反序列化
+description: |
+  资料入库前会把 x 转义成 xx。目标：把自己变成管理员。
+value: 400
+type: standard
+flags:
+  - type: static
+    content: "FLAG_B3_LENGTH_ESCAPE 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      序列化格式里字符串前面写的是长度。过滤会改变实际长度，但不会更新这个数字。
+    cost: 0
+tags:
+  - 困难
+  - 反序列化
+extra:
+  difficulty: 困难
+  port: 8108

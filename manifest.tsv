@@ -1,0 +1,32 @@
+id	env	port	title
+a1-upload-easy	FLAG_A1_UPLOAD_EASY	8101	A1 头像上传
+c1-waf-inline	FLAG_C1_WAF_INLINE	8102	C1 商品搜索
+a2-double-ext	FLAG_A2_DOUBLE_EXT	8103	头像上传 · 双后缀
+a3-zip-extract	FLAG_A3_ZIP_EXTRACT	8104	素材包上传（解压）
+a4-race	FLAG_A4_RACE	8105	附件上传（条件竞争）
+b1-destruct	FLAG_B1_DESTRUCT	8106	工单审计（属性篡改）
+b2-pop-chain	FLAG_B2_POP_CHAIN	8107	欢迎页定制（POP 链）
+b3-length-escape	FLAG_B3_LENGTH_ESCAPE	8108	用户资料（长度逃逸）
+b4-phar	FLAG_B4_PHAR	8109	相册预览（phar）
+c2-second-order	FLAG_C2_SECOND_ORDER	8110	会员中心（二次注入）
+c3-stacked-prepare	FLAG_C3_STACKED_PREPARE	8111	后台登录（堆叠+预处理）
+c4-blind	FLAG_C4_BLIND	8112	商品详情（盲注）
+cmd-inject	FLAG_CMD_INJECT	8113	cmd-inject
+d1-iconv	FLAG_D1_ICONV	8114	文档预览（编码绕过）
+d2-filter-bypass	FLAG_D2_FILTER_BYPASS	8115	帮助中心（大小写绕过）
+d3-log-poison	FLAG_D3_LOG_POISON	8116	帮助文档（日志包含）
+d4-traversal	FLAG_D4_TRAVERSAL	8117	帮助文档（双写穿越）
+e1-xxe-basic	FLAG_E1_XXE_BASIC	8118	图书查询（XXE）
+e2-xxe-encode	FLAG_E2_XXE_ENCODE	8119	图书查询 Pro（编码绕过）
+e3-blind-xxe	FLAG_E3_BLIND_XXE	8120	数据同步（盲 XXE 外带）
+f1-ssrf	FLAG_F1_SSRF	8121	链接预览（SSRF）
+g1-cookie-forge	FLAG_G1_COOKIE_FORGE	8122	运营后台（Cookie 伪造）
+g2-jwt-none	FLAG_G2_JWT_NONE	8123	API 网关（JWT none）
+g3-md5-array	FLAG_G3_MD5_ARRAY	8124	双因子校验（数组绕过）
+g4-client-trust	FLAG_G4_CLIENT_TRUST	8125	积分商城（前端信任）
+h1-chain	FLAG_H1_CHAIN	8126	云杉科技（综合链）
+idor	FLAG_IDOR	8127	idor
+lfi	FLAG_LFI	8128	lfi
+sql-login	FLAG_SQL_LOGIN	8129	sql-login
+upload-bypass	FLAG_UPLOAD_BYPASS	8131	upload-bypass
+xss-reflect	FLAG_XSS_REFLECT	8132	xss-reflect

@@ -1,0 +1,19 @@
+name: "会员中心（二次注入）"
+category: SQL注入
+description: |
+  注册账号后可以修改自己的密码。管理员 admin 的密码没人知道，但它名下有 flag。
+value: 350
+type: standard
+flags:
+  - type: static
+    content: "FLAG_C2_SECOND_ORDER 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      注册时特殊字符被转义了，这一步没问题。但修改密码时，用户名是从数据库取出来再拼进 SQL 的。
+    cost: 0
+tags:
+  - 困难
+  - SQL注入
+extra:
+  difficulty: 困难
+  port: 8110

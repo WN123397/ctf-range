@@ -1,0 +1,19 @@
+name: "图书查询（XXE）"
+category: XXE
+description: |
+  接口用 XML 提交查询条件，服务端用 SimpleXML 解析。flag 在站点外 private 目录。
+value: 300
+type: standard
+flags:
+  - type: static
+    content: "FLAG_E1_XXE_BASIC 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      XML 支持实体，实体可以从外部资源取值。解析器默认允许这件事，除非有人明确关掉。
+    cost: 0
+tags:
+  - 中等
+  - XXE
+extra:
+  difficulty: 中等
+  port: 8118

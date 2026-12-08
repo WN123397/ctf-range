@@ -1,0 +1,19 @@
+name: "相册预览（phar）"
+category: 反序列化
+description: |
+  相册预览会对上传的文件调用 getimagesize。这里没有 unserialize，但 flag 依然读得出来。
+value: 450
+type: standard
+flags:
+  - type: static
+    content: "FLAG_B4_PHAR 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      phar:// 包装器在打开文件时会反序列化元数据。生成 phar 需要关闭 phar.readonly，且它的扩展名必须被 PHP 认可。
+    cost: 0
+tags:
+  - 困难
+  - 反序列化
+extra:
+  difficulty: 困难
+  port: 8109

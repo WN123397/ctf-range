@@ -1,0 +1,19 @@
+name: "xss-reflect"
+category: 综合
+description: |
+  xss-reflect
+value: 200
+type: standard
+flags:
+  - type: static
+    content: "FLAG_XSS_REFLECT 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      
+    cost: 0
+tags:
+  - 中等
+  - 综合
+extra:
+  difficulty: 中等
+  port: 8132

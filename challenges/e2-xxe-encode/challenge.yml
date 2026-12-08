@@ -1,0 +1,19 @@
+name: "图书查询 Pro（编码绕过）"
+category: XXE
+description: |
+  加固版接口：请求体里出现敏感词会被拒绝。flag 在 D:/WorkBuddy/ctfweb-range/private/ 下。
+value: 400
+type: standard
+flags:
+  - type: static
+    content: "FLAG_E2_XXE_ENCODE 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      黑名单比对的是你提交的文本，但 URI 到真正被打开时还有一层解码。把敏感字符换一种写法。
+    cost: 0
+tags:
+  - 困难
+  - XXE
+extra:
+  difficulty: 困难
+  port: 8119

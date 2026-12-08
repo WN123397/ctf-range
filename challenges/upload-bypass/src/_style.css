@@ -1,0 +1,28 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0e14;color:#e6e9f0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;padding:36px 20px}
+.box{max-width:720px;margin:0 auto;background:#151a26;border:1px solid #262d3d;border-radius:12px;overflow:hidden}
+.box-hd{padding:18px 24px;border-bottom:1px solid #262d3d;display:flex;align-items:center;justify-content:space-between}
+.box-hd h2{font-size:16px;font-weight:600}
+.tag{font-size:11px;padding:3px 10px;border-radius:5px;background:rgba(91,140,255,.13);color:#5b8cff}
+.box-bd{padding:24px}
+.box-ft{padding:14px 24px;border-top:1px solid #262d3d;color:#5e6779;font-size:12px}
+label{display:block;color:#8a93a8;font-size:12px;margin-bottom:6px}
+input[type=text],input[type=password],select,textarea{
+  width:100%;background:#0b0e14;border:1px solid #262d3d;border-radius:7px;color:#e6e9f0;
+  padding:10px 13px;font-size:13px;outline:none;font-family:inherit;margin-bottom:14px}
+input:focus,textarea:focus{border-color:#5b8cff}
+button,.btn{background:#5b8cff;color:#fff;border:none;border-radius:7px;padding:10px 20px;font-size:13px;cursor:pointer;font-family:inherit}
+button:hover{background:#709bff}
+a{color:#5b8cff;text-decoration:none}
+.msg{padding:12px 14px;border-radius:7px;font-size:13px;margin:14px 0;word-break:break-all}
+.msg.ok{background:rgba(63,178,127,.14);color:#3fb27f;border:1px solid rgba(63,178,127,.3)}
+.msg.err{background:rgba(224,91,91,.14);color:#e05b5b;border:1px solid rgba(224,91,91,.3)}
+.msg.info{background:rgba(91,140,255,.12);color:#8fb0ff;border:1px solid rgba(91,140,255,.25)}
+pre{background:#0b0e14;border:1px solid #262d3d;border-radius:7px;padding:14px;font-family:Consolas,monospace;font-size:12px;overflow-x:auto;color:#b9c6e8}
+.hint{color:#8a93a8;font-size:12px;margin-top:14px;padding-top:14px;border-top:1px dashed #262d3d}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:9px 8px;border-bottom:1px solid #262d3d}
+td:first-child{color:#8a93a8;width:90px}
+.back{display:inline-block;margin-bottom:16px;color:#8a93a8;font-size:13px}
+.back:hover{color:#5b8cff}
+code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:12px;color:#b9c6e8}

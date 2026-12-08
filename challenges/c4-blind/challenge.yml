@@ -1,0 +1,19 @@
+name: "商品详情（盲注）"
+category: SQL注入
+description: |
+  页面只告诉你"存在"或"不存在"，没有报错也没有数据回显，flag 在另一张表。
+value: 250
+type: standard
+flags:
+  - type: static
+    content: "FLAG_C4_BLIND 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      只有真/假两个状态，就把它当成只会回答是非题的黑盒。每次问一个字符。
+    cost: 0
+tags:
+  - 中等
+  - SQL注入
+extra:
+  difficulty: 中等
+  port: 8112

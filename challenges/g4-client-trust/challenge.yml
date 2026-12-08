@@ -1,0 +1,19 @@
+name: "积分商城（前端信任）"
+category: 逻辑漏洞
+description: |
+  玩小游戏攒到 100 分可以领奖。分数由浏览器计算，领奖时提交给服务端。
+value: 150
+type: standard
+flags:
+  - type: static
+    content: "FLAG_G4_CLIENT_TRUST 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      分数是浏览器算的，提交时也是浏览器说了算。服务端有没有自己重新算一遍？
+    cost: 0
+tags:
+  - 简单
+  - 逻辑漏洞
+extra:
+  difficulty: 简单
+  port: 8125

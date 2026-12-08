@@ -1,0 +1,19 @@
+name: "双因子校验（数组绕过）"
+category: 逻辑漏洞
+description: |
+  要求两个参数不同、但 md5 相同。
+value: 200
+type: standard
+flags:
+  - type: static
+    content: "FLAG_G3_MD5_ARRAY 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      md5 只接受字符串。传进去的不是字符串时它返回什么？两个"失败"的返回值用 === 比较是什么结果？
+    cost: 0
+tags:
+  - 简单
+  - 逻辑漏洞
+extra:
+  difficulty: 简单
+  port: 8124

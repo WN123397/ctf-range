@@ -1,0 +1,19 @@
+name: "云杉科技（综合链）"
+category: 综合
+description: |
+  一家公司的官网。运维迁移时留了备份文件。从源码审计到后台上传，一步一步自己找。
+value: 500
+type: standard
+flags:
+  - type: static
+    content: "FLAG_H1_CHAIN 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      第一步是找到站点源码的临时备份（目录扫描工具会有帮助）。源码里那个后台登录页的写法，你应该见过。
+    cost: 0
+tags:
+  - 困难
+  - 综合
+extra:
+  difficulty: 困难
+  port: 8126

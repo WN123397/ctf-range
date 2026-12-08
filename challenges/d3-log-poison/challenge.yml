@@ -1,0 +1,19 @@
+name: "帮助文档（日志包含）"
+category: 文件包含
+description: |
+  查看器过滤了路径穿越，但服务器每天都会往一个日志文件里追加内容，而其中一部分是你完全可以控制的。
+value: 350
+type: standard
+flags:
+  - type: static
+    content: "FLAG_D3_LOG_POISON 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      不能穿越，但绝对路径不需要穿越。找一个"能写入恶意内容、又能被包含"的文件。
+    cost: 0
+tags:
+  - 困难
+  - 文件包含
+extra:
+  difficulty: 困难
+  port: 8116

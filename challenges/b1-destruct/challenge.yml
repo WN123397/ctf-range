@@ -1,0 +1,19 @@
+name: "工单审计（属性篡改）"
+category: 反序列化
+description: |
+  票据对象以序列化形式在前后端之间传递。让系统认为你是审计员。
+value: 150
+type: standard
+flags:
+  - type: static
+    content: "FLAG_B1_DESTRUCT 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      页面给的 base64 解码后就是序列化字符串，对象的属性全都写在里面，包括决定权限的那个。
+    cost: 0
+tags:
+  - 简单
+  - 反序列化
+extra:
+  difficulty: 简单
+  port: 8106

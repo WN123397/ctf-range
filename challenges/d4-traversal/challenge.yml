@@ -1,0 +1,19 @@
+name: "帮助文档（双写穿越）"
+category: 文件包含
+description: |
+  只允许访问 help/ 目录，同时把 ../ 替换为空。替换后的结果才是真正被 include 的路径。
+value: 250
+type: standard
+flags:
+  - type: static
+    content: "FLAG_D4_TRAVERSAL 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      过滤是"删除"而不是"拒绝"，而且只删一次。删除之后拼出来的结果，可能又变成它想删的那个东西。
+    cost: 0
+tags:
+  - 中等
+  - 文件包含
+extra:
+  difficulty: 中等
+  port: 8117

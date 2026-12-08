@@ -1,34 +1,355 @@
 name: ctf-range
 
 services:
+
   a1-upload-easy:
     build: ./challenges/a1-upload-easy
     image: ctf-range/a1-upload-easy:latest
-    container_name: ctf-a1-upload-easy
+    container_name: ctf-a1
     environment:
-      FLAG: ${FLAG_A1:-flag{local_dev_only}}
-    ports:
-      - "8101:80"
+      FLAG: ${FLAG_A1_UPLOAD_EASY:-flag{local_dev_only}}
+    ports: ["8101:80"]
+    profiles: ["a1-upload-easy"]
     restart: unless-stopped
 
-  c1-web:
+  c1-waf-inline:
     build: ./challenges/c1-waf-inline
     image: ctf-range/c1-waf-inline:latest
-    container_name: ctf-c1-web
+    container_name: ctf-c1
     environment:
-      DB_HOST: c1-db
+      DB_HOST: db
       DB_PASS: ctflab
-      FLAG: ${FLAG_C1:-flag{local_dev_only}}
-    ports:
-      - "8102:80"
+      FLAG: ${FLAG_C1_WAF_INLINE:-flag{local_dev_only}}
+    ports: ["8102:80"]
+    profiles: ["c1-waf-inline"]
     depends_on:
-      c1-db:
+      db:
         condition: service_healthy
     restart: unless-stopped
 
-  c1-db:
+  a2-double-ext:
+    build: ./challenges/a2-double-ext
+    image: ctf-range/a2-double-ext:latest
+    container_name: ctf-a2-double-ext
+    environment:
+      FLAG: ${FLAG_A2_DOUBLE_EXT:-flag{local_dev_only}}
+    ports: ["8103:80"]
+    profiles: ["a2-double-ext"]
+    restart: unless-stopped
+
+  a3-zip-extract:
+    build: ./challenges/a3-zip-extract
+    image: ctf-range/a3-zip-extract:latest
+    container_name: ctf-a3-zip-extract
+    environment:
+      FLAG: ${FLAG_A3_ZIP_EXTRACT:-flag{local_dev_only}}
+    ports: ["8104:80"]
+    profiles: ["a3-zip-extract"]
+    restart: unless-stopped
+
+  a4-race:
+    build: ./challenges/a4-race
+    image: ctf-range/a4-race:latest
+    container_name: ctf-a4-race
+    environment:
+      FLAG: ${FLAG_A4_RACE:-flag{local_dev_only}}
+    ports: ["8105:80"]
+    profiles: ["a4-race"]
+    restart: unless-stopped
+
+  b1-destruct:
+    build: ./challenges/b1-destruct
+    image: ctf-range/b1-destruct:latest
+    container_name: ctf-b1-destruct
+    environment:
+      FLAG: ${FLAG_B1_DESTRUCT:-flag{local_dev_only}}
+    ports: ["8106:80"]
+    profiles: ["b1-destruct"]
+    restart: unless-stopped
+
+  b2-pop-chain:
+    build: ./challenges/b2-pop-chain
+    image: ctf-range/b2-pop-chain:latest
+    container_name: ctf-b2-pop-chain
+    environment:
+      FLAG: ${FLAG_B2_POP_CHAIN:-flag{local_dev_only}}
+    ports: ["8107:80"]
+    profiles: ["b2-pop-chain"]
+    restart: unless-stopped
+
+  b3-length-escape:
+    build: ./challenges/b3-length-escape
+    image: ctf-range/b3-length-escape:latest
+    container_name: ctf-b3-length-escape
+    environment:
+      FLAG: ${FLAG_B3_LENGTH_ESCAPE:-flag{local_dev_only}}
+    ports: ["8108:80"]
+    profiles: ["b3-length-escape"]
+    restart: unless-stopped
+
+  b4-phar:
+    build: ./challenges/b4-phar
+    image: ctf-range/b4-phar:latest
+    container_name: ctf-b4-phar
+    environment:
+      FLAG: ${FLAG_B4_PHAR:-flag{local_dev_only}}
+    ports: ["8109:80"]
+    profiles: ["b4-phar"]
+    restart: unless-stopped
+
+  c2-second-order:
+    build: ./challenges/c2-second-order
+    image: ctf-range/c2-second-order:latest
+    container_name: ctf-c2-second-order
+    environment:
+      DB_HOST: db
+      DB_PASS: ctflab
+      FLAG: ${FLAG_C2_SECOND_ORDER:-flag{local_dev_only}}
+    ports: ["8110:80"]
+    profiles: ["c2-second-order"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  c3-stacked-prepare:
+    build: ./challenges/c3-stacked-prepare
+    image: ctf-range/c3-stacked-prepare:latest
+    container_name: ctf-c3-stacked-prepare
+    environment:
+      DB_HOST: db
+      DB_PASS: ctflab
+      FLAG: ${FLAG_C3_STACKED_PREPARE:-flag{local_dev_only}}
+    ports: ["8111:80"]
+    profiles: ["c3-stacked-prepare"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  c4-blind:
+    build: ./challenges/c4-blind
+    image: ctf-range/c4-blind:latest
+    container_name: ctf-c4-blind
+    environment:
+      DB_HOST: db
+      DB_PASS: ctflab
+      FLAG: ${FLAG_C4_BLIND:-flag{local_dev_only}}
+    ports: ["8112:80"]
+    profiles: ["c4-blind"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cmd-inject:
+    build: ./challenges/cmd-inject
+    image: ctf-range/cmd-inject:latest
+    container_name: ctf-cmd-inject
+    environment:
+      FLAG: ${FLAG_CMD_INJECT:-flag{local_dev_only}}
+    ports: ["8113:80"]
+    profiles: ["cmd-inject"]
+    restart: unless-stopped
+
+  d1-iconv:
+    build: ./challenges/d1-iconv
+    image: ctf-range/d1-iconv:latest
+    container_name: ctf-d1-iconv
+    environment:
+      FLAG: ${FLAG_D1_ICONV:-flag{local_dev_only}}
+    ports: ["8114:80"]
+    profiles: ["d1-iconv"]
+    restart: unless-stopped
+
+  d2-filter-bypass:
+    build: ./challenges/d2-filter-bypass
+    image: ctf-range/d2-filter-bypass:latest
+    container_name: ctf-d2-filter-bypass
+    environment:
+      FLAG: ${FLAG_D2_FILTER_BYPASS:-flag{local_dev_only}}
+    ports: ["8115:80"]
+    profiles: ["d2-filter-bypass"]
+    restart: unless-stopped
+
+  d3-log-poison:
+    build: ./challenges/d3-log-poison
+    image: ctf-range/d3-log-poison:latest
+    container_name: ctf-d3-log-poison
+    environment:
+      FLAG: ${FLAG_D3_LOG_POISON:-flag{local_dev_only}}
+    ports: ["8116:80"]
+    profiles: ["d3-log-poison"]
+    restart: unless-stopped
+
+  d4-traversal:
+    build: ./challenges/d4-traversal
+    image: ctf-range/d4-traversal:latest
+    container_name: ctf-d4-traversal
+    environment:
+      FLAG: ${FLAG_D4_TRAVERSAL:-flag{local_dev_only}}
+    ports: ["8117:80"]
+    profiles: ["d4-traversal"]
+    restart: unless-stopped
+
+  e1-xxe-basic:
+    build: ./challenges/e1-xxe-basic
+    image: ctf-range/e1-xxe-basic:latest
+    container_name: ctf-e1-xxe-basic
+    environment:
+      FLAG: ${FLAG_E1_XXE_BASIC:-flag{local_dev_only}}
+    ports: ["8118:80"]
+    profiles: ["e1-xxe-basic"]
+    restart: unless-stopped
+
+  e2-xxe-encode:
+    build: ./challenges/e2-xxe-encode
+    image: ctf-range/e2-xxe-encode:latest
+    container_name: ctf-e2-xxe-encode
+    environment:
+      FLAG: ${FLAG_E2_XXE_ENCODE:-flag{local_dev_only}}
+    ports: ["8119:80"]
+    profiles: ["e2-xxe-encode"]
+    restart: unless-stopped
+
+  e3-blind-xxe:
+    build: ./challenges/e3-blind-xxe
+    image: ctf-range/e3-blind-xxe:latest
+    container_name: ctf-e3-blind-xxe
+    environment:
+      FLAG: ${FLAG_E3_BLIND_XXE:-flag{local_dev_only}}
+    ports: ["8120:80"]
+    profiles: ["e3-blind-xxe"]
+    restart: unless-stopped
+
+  f1-ssrf:
+    build: ./challenges/f1-ssrf
+    image: ctf-range/f1-ssrf:latest
+    container_name: ctf-f1-ssrf
+    environment:
+      FLAG: ${FLAG_F1_SSRF:-flag{local_dev_only}}
+    ports: ["8121:80"]
+    profiles: ["f1-ssrf"]
+    restart: unless-stopped
+
+  g1-cookie-forge:
+    build: ./challenges/g1-cookie-forge
+    image: ctf-range/g1-cookie-forge:latest
+    container_name: ctf-g1-cookie-forge
+    environment:
+      FLAG: ${FLAG_G1_COOKIE_FORGE:-flag{local_dev_only}}
+    ports: ["8122:80"]
+    profiles: ["g1-cookie-forge"]
+    restart: unless-stopped
+
+  g2-jwt-none:
+    build: ./challenges/g2-jwt-none
+    image: ctf-range/g2-jwt-none:latest
+    container_name: ctf-g2-jwt-none
+    environment:
+      FLAG: ${FLAG_G2_JWT_NONE:-flag{local_dev_only}}
+    ports: ["8123:80"]
+    profiles: ["g2-jwt-none"]
+    restart: unless-stopped
+
+  g3-md5-array:
+    build: ./challenges/g3-md5-array
+    image: ctf-range/g3-md5-array:latest
+    container_name: ctf-g3-md5-array
+    environment:
+      FLAG: ${FLAG_G3_MD5_ARRAY:-flag{local_dev_only}}
+    ports: ["8124:80"]
+    profiles: ["g3-md5-array"]
+    restart: unless-stopped
+
+  g4-client-trust:
+    build: ./challenges/g4-client-trust
+    image: ctf-range/g4-client-trust:latest
+    container_name: ctf-g4-client-trust
+    environment:
+      FLAG: ${FLAG_G4_CLIENT_TRUST:-flag{local_dev_only}}
+    ports: ["8125:80"]
+    profiles: ["g4-client-trust"]
+    restart: unless-stopped
+
+  h1-chain:
+    build: ./challenges/h1-chain
+    image: ctf-range/h1-chain:latest
+    container_name: ctf-h1-chain
+    environment:
+      DB_HOST: db
+      DB_PASS: ctflab
+      FLAG: ${FLAG_H1_CHAIN:-flag{local_dev_only}}
+    ports: ["8126:80"]
+    profiles: ["h1-chain"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  idor:
+    build: ./challenges/idor
+    image: ctf-range/idor:latest
+    container_name: ctf-idor
+    environment:
+      DB_HOST: db
+      DB_PASS: ctflab
+      FLAG: ${FLAG_IDOR:-flag{local_dev_only}}
+    ports: ["8127:80"]
+    profiles: ["idor"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  lfi:
+    build: ./challenges/lfi
+    image: ctf-range/lfi:latest
+    container_name: ctf-lfi
+    environment:
+      FLAG: ${FLAG_LFI:-flag{local_dev_only}}
+    ports: ["8128:80"]
+    profiles: ["lfi"]
+    restart: unless-stopped
+
+  sql-login:
+    build: ./challenges/sql-login
+    image: ctf-range/sql-login:latest
+    container_name: ctf-sql-login
+    environment:
+      DB_HOST: db
+      DB_PASS: ctflab
+      FLAG: ${FLAG_SQL_LOGIN:-flag{local_dev_only}}
+    ports: ["8129:80"]
+    profiles: ["sql-login"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  upload-bypass:
+    build: ./challenges/upload-bypass
+    image: ctf-range/upload-bypass:latest
+    container_name: ctf-upload-bypass
+    environment:
+      FLAG: ${FLAG_UPLOAD_BYPASS:-flag{local_dev_only}}
+    ports: ["8131:80"]
+    profiles: ["upload-bypass"]
+    restart: unless-stopped
+
+  xss-reflect:
+    build: ./challenges/xss-reflect
+    image: ctf-range/xss-reflect:latest
+    container_name: ctf-xss-reflect
+    environment:
+      FLAG: ${FLAG_XSS_REFLECT:-flag{local_dev_only}}
+    ports: ["8132:80"]
+    profiles: ["xss-reflect"]
+    restart: unless-stopped
+
+  db:
     image: mysql:5.7
-    container_name: ctf-c1-db
+    container_name: ctf-db
     environment:
       MYSQL_ROOT_PASSWORD: ctflab
       MYSQL_DATABASE: ctf_lab
@@ -37,4 +358,12 @@ services:
       interval: 3s
       timeout: 3s
       retries: 40
+    profiles:
+      - "c2-second-order"
+      - "c3-stacked-prepare"
+      - "c4-blind"
+      - "h1-chain"
+      - "idor"
+      - "sql-login"
+      - "c1-waf-inline"
     restart: unless-stopped

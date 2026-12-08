@@ -1,0 +1,19 @@
+name: "数据同步（盲 XXE 外带）"
+category: XXE
+description: |
+  接口解析 XML 后只返回成功或失败，完全不回显内容。flag 在站点外 private 目录，只能靠外带拿。
+value: 450
+type: standard
+flags:
+  - type: static
+    content: "FLAG_E3_BLIND_XXE 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      没有回显就让它主动送出去。外部 DTD 里可以嵌套参数实体，把读到的内容拼进一个 URL；站点提供了 DTD 托管和外带接收端两个配套设施。
+    cost: 0
+tags:
+  - 困难
+  - XXE
+extra:
+  difficulty: 困难
+  port: 8120

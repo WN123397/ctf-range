@@ -1,0 +1,19 @@
+name: "附件上传（条件竞争）"
+category: 文件上传
+description: |
+  文件先落盘、再检测、危险才删除。落盘到删除之间有一小段窗口，flag 在站点外 private 目录。
+value: 400
+type: standard
+flags:
+  - type: static
+    content: "FLAG_A4_RACE 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      落盘和删除之间存在时间差。让「访问文件」和「上传文件」同时发生，多线程/并发请求是关键。
+    cost: 0
+tags:
+  - 困难
+  - 文件上传
+extra:
+  difficulty: 困难
+  port: 8105

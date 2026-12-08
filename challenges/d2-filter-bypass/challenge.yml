@@ -1,0 +1,19 @@
+name: "帮助中心（大小写绕过）"
+category: 文件包含
+description: |
+  帮助中心按参数加载模板，黑名单拦了 php: 和 filter。开发者在一个模板里留了带 flag 的注释。
+value: 250
+type: standard
+flags:
+  - type: static
+    content: "FLAG_D2_FILTER_BYPASS 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      黑名单用小写字面量匹配。PHP 的流包装器名是不是区分大小写？读源码时要先编码，否则会被执行掉。
+    cost: 0
+tags:
+  - 中等
+  - 文件包含
+extra:
+  difficulty: 中等
+  port: 8115

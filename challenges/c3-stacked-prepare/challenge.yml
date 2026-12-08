@@ -1,0 +1,19 @@
+name: "后台登录（堆叠+预处理）"
+category: SQL注入
+description: |
+  登录框的 WAF 拦了关键字和空格，但它允许一次执行多条语句。
+value: 400
+type: standard
+flags:
+  - type: static
+    content: "FLAG_C3_STACKED_PREPARE 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      select 被拦了，但 MySQL 可以在运行时"准备"一条由变量给出的语句。变量可以用十六进制写。
+    cost: 0
+tags:
+  - 困难
+  - SQL注入
+extra:
+  difficulty: 困难
+  port: 8111

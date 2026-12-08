@@ -1,0 +1,4 @@
+# 本目录下的 flag.txt 不允许直接下载（题目要求通过漏洞读取）
+<Files "flag.txt">
+    Require all denied
+</Files>

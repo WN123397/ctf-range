@@ -1,0 +1,19 @@
+name: "API 网关（JWT none）"
+category: 认证绕过
+description: |
+  网关用 JWT 判断身份。把访客令牌改成管理员的。
+value: 250
+type: standard
+flags:
+  - type: static
+    content: "FLAG_G2_JWT_NONE 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      JWT 是三段 base64url，中间那段就是身份信息。服务端信任头部声明的算法——如果算法是"无"呢？
+    cost: 0
+tags:
+  - 中等
+  - 认证绕过
+extra:
+  difficulty: 中等
+  port: 8123

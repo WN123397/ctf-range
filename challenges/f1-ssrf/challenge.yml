@@ -1,0 +1,19 @@
+name: "链接预览（SSRF）"
+category: SSRF
+description: |
+  服务器代替你抓取链接内容。同机 8000 端口有个只对"本机"开放的内部接口。
+value: 300
+type: standard
+flags:
+  - type: static
+    content: "FLAG_F1_SSRF 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      黑名单只认一种写法的地址，但同一个地址可以有很多种写法，操作系统都认。
+    cost: 0
+tags:
+  - 中等
+  - SSRF
+extra:
+  difficulty: 中等
+  port: 8121

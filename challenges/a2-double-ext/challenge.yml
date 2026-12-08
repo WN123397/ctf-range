@@ -1,0 +1,19 @@
+name: "头像上传 · 双后缀"
+category: 文件上传
+description: |
+  服务端只收图片。它的校验逻辑和落盘逻辑不是同一套，想办法让服务器执行你的代码，读取站点外 private 目录的 flag。
+value: 250
+type: standard
+flags:
+  - type: static
+    content: "FLAG_A2_DOUBLE_EXT 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      校验取「点分后的某一段」，落盘用的是「完整文件名」。文件名里可以有不止一个点。
+    cost: 0
+tags:
+  - 中等
+  - 文件上传
+extra:
+  difficulty: 中等
+  port: 8103

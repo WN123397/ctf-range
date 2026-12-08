@@ -1,0 +1,19 @@
+name: "欢迎页定制（POP 链）"
+category: 反序列化
+description: |
+  欢迎页配置以序列化形式保存，数据里出现 flag 字样会被拦截。目标：读出本目录下的 flag.txt。
+value: 400
+type: standard
+flags:
+  - type: static
+    content: "FLAG_B2_POP_CHAIN 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      三条线索：对象被拼进字符串时会调用 __toString；序列化字符串有两种类型标识，其中一种支持十六进制转义；敏感词检查看的是原始字节。
+    cost: 0
+tags:
+  - 困难
+  - 反序列化
+extra:
+  difficulty: 困难
+  port: 8107

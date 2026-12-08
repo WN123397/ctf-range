@@ -1,0 +1,19 @@
+name: "素材包上传（解压）"
+category: 文件上传
+description: |
+  后台上传 zip 素材包，服务端自动解压。安全检查只看了压缩包本身这一层。
+value: 250
+type: standard
+flags:
+  - type: static
+    content: "FLAG_A3_ZIP_EXTRACT 由启动脚本注入，见 .env"
+hints:
+  - content: |
+      允许的扩展名是压缩包，但压缩包里的东西也需要检查——它检查了吗？
+    cost: 0
+tags:
+  - 中等
+  - 文件上传
+extra:
+  difficulty: 中等
+  port: 8104
