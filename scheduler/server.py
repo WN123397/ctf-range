@@ -19,7 +19,9 @@
 import json
 import os
 import secrets
+import socket
 import subprocess
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,6 +31,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE_FILE = os.path.join(REPO, "var", "deploy-state.json")
 ENV_FILE = os.path.join(REPO, ".env")
 PORT = int(os.environ.get("SCHED_PORT", "8300"))
+CTFD_PORT = int(os.environ.get("CTFD_PORT", "8200"))
 TTL = int(os.environ.get("RANGE_TTL_MINUTES", "60")) * 60
 CODESPACE = os.environ.get("CODESPACE_NAME", "")
 LOCK = threading.Lock()
@@ -111,6 +114,37 @@ def compose(args, timeout=1200):
         return 1, "docker compose 超时（%s）" % " ".join(args)
     except FileNotFoundError:
         return 1, "找不到 docker 命令"
+
+
+def ctfd_alive():
+    """只探端口，不做 HTTP 请求——够快，render 里可以随便调。"""
+    try:
+        with socket.create_connection(("127.0.0.1", CTFD_PORT), timeout=0.3):
+            return True
+    except OSError:
+        return False
+
+
+def ensure_ctfd():
+    """CTFd 没起就顺手拉起来（后台线程，不拖慢调度台启动）。
+
+    这样每天只需要跑一条命令，不用记「先起 CTFd」这个顺序。
+    """
+    for attempt in range(3):
+        if ctfd_alive():
+            return
+        if attempt:
+            time.sleep(5)
+        rc, out = compose(["--profile", "ctfd", "up", "-d", "ctfd"], timeout=900)
+        if rc != 0:
+            print("[ctfd] 启动失败：%s" % out[-300:])
+            continue
+        for _ in range(60):
+            if ctfd_alive():
+                print("[ctfd] 已就绪")
+                return
+            time.sleep(2)
+        print("[ctfd] 容器起来了但端口没通，看 docker compose logs ctfd")
 
 
 def sync_ctfd(cid):
@@ -205,9 +239,15 @@ PAGE = """<!DOCTYPE html>
   .muted {{ color:#8a93a8; }}
   .err {{ color:#f87171; font-size:12px; white-space:pre-wrap; }}
   code {{ background:#232936; padding:1px 6px; border-radius:4px; font-size:12px; }}
+  .nav {{ background:#171b24; border:1px solid #232936; border-radius:8px; padding:9px 14px; margin-bottom:16px; font-size:13px; }}
+  .nav a {{ color:#60a5fa; text-decoration:none; }}
+  .nav a:hover {{ text-decoration:underline; }}
+  .nav .off {{ color:#f0b429; }}
+  .nav .on {{ color:#3ddc84; }}
 </style></head><body><div class="wrap">
 <h1>靶机调度台</h1>
 <div class="sub">点「启动」即分配一台干净实例，flag 每次随机生成并同步到 CTFd；{ttl} 分钟后自动回收。</div>
+{nav}
 {msg}
 <table>
 <tr><th style="width:86px">状态</th><th>题目</th><th style="width:70px">端口</th><th style="width:150px">剩余</th><th style="width:190px">操作</th></tr>
@@ -262,7 +302,18 @@ def render(message=""):
 
     msg_html = '<div class="msg">%s</div>' % message if message else ""
     refresh = '<meta http-equiv="refresh" content="5">' if busy else ""
-    return PAGE.format(refresh=refresh, msg=msg_html, ttl=TTL // 60,
+
+    ctfd = url_for(CTFD_PORT)
+    if ctfd_alive():
+        nav = ('<div class="nav">题库：<a href="%s" target="_blank">CTFd</a>'
+               ' &nbsp;·&nbsp; <a href="%s/scoreboard" target="_blank">积分榜</a>'
+               ' &nbsp;<span class="on">● 平台在线</span></div>') % (ctfd, ctfd)
+    else:
+        nav = ('<div class="nav">题库：<a href="%s" target="_blank">CTFd</a>'
+               ' &nbsp;<span class="off">● 平台启动中，本页会自动刷新</span></div>' % ctfd)
+        refresh = refresh or '<meta http-equiv="refresh" content="10">'
+
+    return PAGE.format(refresh=refresh, msg=msg_html, nav=nav, ttl=TTL // 60,
                        rows="\n".join(rows)).encode("utf-8")
 
 
@@ -297,7 +348,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(render(qs.get("msg", [""])[0]))
 
         if path == "/api/status":
-            data = {"ttl_minutes": TTL // 60, "challenges": []}
+            data = {"ttl_minutes": TTL // 60,
+                    "ctfd": url_for(CTFD_PORT), "ctfd_alive": ctfd_alive(),
+                    "challenges": []}
             state = load_state()
             for cid, info in CHALLENGES.items():
                 item = state.get(cid, {})
@@ -333,11 +386,17 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    try:
+        sys.stdout.reconfigure(line_buffering=True)   # 重定向到日志文件时也能实时看到
+    except (AttributeError, ValueError):
+        pass
     print("靶机调度台：%s" % url_for(PORT))
+    print("题库（CTFd）：%s" % url_for(CTFD_PORT))
     print("题目数：%d   单题存活：%d 分钟" % (len(CHALLENGES), TTL // 60))
     if not CODESPACE:
         print("提示：没检测到 CODESPACE_NAME，访问地址会用 localhost")
     threading.Thread(target=reaper, daemon=True).start()
+    threading.Thread(target=ensure_ctfd, daemon=True).start()
     httpd = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     try:
         httpd.serve_forever()

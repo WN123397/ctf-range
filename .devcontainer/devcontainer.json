@@ -9,12 +9,12 @@
   },
   "forwardPorts": [8300, 8200, 8101, 8102],
   "portsAttributes": {
-    "8300": { "label": "调度台（从这里启动靶机）", "onAutoForward": "notify" },
-    "8200": { "label": "CTFd 平台", "onAutoForward": "notify" },
-    "8101": { "label": "A1 头像上传", "onAutoForward": "notify" },
-    "8102": { "label": "C1 商品搜索", "onAutoForward": "notify" }
+    "8300": { "label": "调度台（从这里启动靶机）", "onAutoForward": "notify", "visibility": "public" },
+    "8200": { "label": "CTFd 平台", "onAutoForward": "notify", "visibility": "public" },
+    "8101": { "label": "A1 头像上传", "onAutoForward": "notify", "visibility": "public" },
+    "8102": { "label": "C1 商品搜索", "onAutoForward": "notify", "visibility": "public" }
   },
-  "postCreateCommand": "chmod +x scripts/*.sh scheduler/run.sh start.sh challenges/*/entrypoint.sh challenges/*/db/init.sh 2>/dev/null || true",
-  "postStartCommand": "chmod +x scheduler/run.sh; (curl -sf -m 2 http://127.0.0.1:8300/api/status >/dev/null 2>&1) || (setsid sh scheduler/run.sh >/tmp/scheduler.log 2>&1 &); true",
+  "postCreateCommand": "chmod +x scripts/*.sh scheduler/run.sh start.sh up.sh challenges/*/entrypoint.sh challenges/*/db/init.sh 2>/dev/null || true",
+  "postStartCommand": "sh up.sh >/tmp/up.log 2>&1 || true",
   "remoteUser": "vscode"
 }
