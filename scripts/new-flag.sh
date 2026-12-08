@@ -1,7 +1,13 @@
 #!/bin/sh
 set -e
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
+
+if [ ! -f manifest.tsv ]; then
+    echo "错误：找不到 manifest.tsv，无法确定题目列表。"
+    echo "请确认脚本位于仓库根的 scripts/ 目录下。"
+    exit 1
+fi
 
 gen() {
     printf 'flag{%s}' "$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
