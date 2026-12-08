@@ -1,7 +1,7 @@
 name: "图书查询（XXE）"
 category: XXE
 description: |
-  接口用 XML 提交查询条件，服务端用 SimpleXML 解析。flag 在站点外 private 目录。
+  接口用 XML 提交查询条件，服务端用 SimpleXML 解析。flag 在服务器根目录 /flag。
 value: 300
 type: standard
 flags:

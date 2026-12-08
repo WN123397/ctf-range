@@ -1,7 +1,7 @@
 name: "图书查询 Pro（编码绕过）"
 category: XXE
 description: |
-  加固版接口：请求体里出现敏感词会被拒绝。flag 在 D:/WorkBuddy/ctfweb-range/private/ 下。
+  加固版接口：请求体里出现敏感词会被拒绝。flag 在服务器根目录 /flag。
 value: 400
 type: standard
 flags:

@@ -1,7 +1,7 @@
 name: "附件上传（条件竞争）"
 category: 文件上传
 description: |
-  文件先落盘、再检测、危险才删除。落盘到删除之间有一小段窗口，flag 在站点外 private 目录。
+  文件先落盘、再检测、危险才删除。落盘到删除之间有一小段窗口，flag 在服务器根目录 /flag。
 value: 400
 type: standard
 flags:

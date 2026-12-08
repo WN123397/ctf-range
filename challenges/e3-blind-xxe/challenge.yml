@@ -1,7 +1,7 @@
 name: "数据同步（盲 XXE 外带）"
 category: XXE
 description: |
-  接口解析 XML 后只返回成功或失败，完全不回显内容。flag 在站点外 private 目录，只能靠外带拿。
+  接口解析 XML 后只返回成功或失败，完全不回显内容。flag 在服务器根目录 /flag，只能靠外带拿。
 value: 450
 type: standard
 flags:

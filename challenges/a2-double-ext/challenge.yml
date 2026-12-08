@@ -1,7 +1,7 @@
 name: "头像上传 · 双后缀"
 category: 文件上传
 description: |
-  服务端只收图片。它的校验逻辑和落盘逻辑不是同一套，想办法让服务器执行你的代码，读取站点外 private 目录的 flag。
+  服务端只收图片。它的校验逻辑和落盘逻辑不是同一套，想办法让服务器执行你的代码，读取服务器根目录的 /flag。
 value: 250
 type: standard
 flags:

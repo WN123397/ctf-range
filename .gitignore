@@ -1,3 +1,5 @@
 .env
+.env.tmp
+.ctfd-token
 *.log
 .DS_Store

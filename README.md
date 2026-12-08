@@ -16,6 +16,26 @@
 
 启动后到「端口」面板把对应端口设为 **Public**，就能用外部地址打开。
 
+## 接 CTFd（题库 / 提交 flag / 积分榜）
+
+靶机仍由 `./start.sh` 起，CTFd 只承担「平台外壳」——注册登录、分类、题面、提交 flag、积分榜。
+
+```bash
+./scripts/start-ctfd.sh      # 起 CTFd，端口 8200
+```
+
+首次打开 http://localhost:8200 会进入 Setup 页面，创建管理员账号（本地练习，随便填）。然后：
+
+1. 右上角 **Admin → Settings → Access Tokens**，点生成，复制 token
+2. 终端里：`echo '<粘贴的 token>' > .ctfd-token`
+3. `python3 scripts/sync-ctfd.py`
+
+脚本读 `manifest.tsv` + 每题 `challenge.yml` + `.env`，把 31 道题的名字、分类、题面、分值、flag 全部写进 CTFd，并在题面末尾自动附上「本题环境」的启动命令和端口。
+
+**幂等**：按题目名匹配，重跑只更新、不会重复创建。所以重跑过 `./scripts/new-flag.sh` 之后，再跑一次 `sync-ctfd.py` 就能把平台里的 flag 一起改成新值。
+
+CTFd 的数据存在 docker 卷 `ctfd-data`（SQLite）里，`docker compose down` 不会丢；只有 `down -v` 才会清空整个平台。
+
 ## flag 是怎么产生的
 
 ```bash

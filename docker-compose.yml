@@ -367,3 +367,25 @@ services:
       - "sql-login"
       - "c1-waf-inline"
     restart: unless-stopped
+
+  # CTFd：题库 / 题面 / 提交 flag / 积分榜
+  # 只承担「平台外壳」，靶机仍由 ./start.sh <id> 单独起
+  ctfd:
+    image: ctfd/ctfd:latest
+    container_name: ctf-ctfd
+    user: root
+    environment:
+      SECRET_KEY: ${CTFD_SECRET:-ctf-range-local-secret-key}
+      DATABASE_URL: sqlite:////var/lib/ctfd/ctfd.db
+      UPLOAD_FOLDER: /var/lib/ctfd/uploads
+      LOG_FOLDER: /var/lib/ctfd/logs
+      WORKERS: "1"
+      REVERSE_PROXY: "true"
+    ports: ["8200:8000"]
+    volumes:
+      - ctfd-data:/var/lib/ctfd
+    profiles: ["ctfd"]
+    restart: unless-stopped
+
+volumes:
+  ctfd-data:
